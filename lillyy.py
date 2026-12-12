@@ -59,11 +59,11 @@ def sampler(profile, n, count):
 
 
 def petal_profile(u):
-    return np.sin(np.pi * np.clip(u, 0, 1)  0.75)  0.8
+    return np.sin(np.pi * np.clip(u, 0, 1) ** 0.75) ** 0.8
 
 
 def leaf_profile(u):
-    return np.sin(np.pi * np.clip(u, 0, 1)  0.6)  0.9
+    return np.sin(np.pi * np.clip(u, 0, 1) ** 0.6) ** 0.9
 
 
 def mix(c1, c2, t):
@@ -130,7 +130,6 @@ for s0, side, Lm in ((0.14, 1, 190), (0.30, -1, 170), (0.46, 1, 140), (0.60, -1,
     col = mix((30, 105, 50), (120, 205, 100), np.clip(0.35 + 0.35 * v + 0.3 * u, 0, 1))
     col[np.abs(v) < 0.05] = (175, 235, 140)                 # midrib
     leaves.append(dict(s0=s0, side=side, L=Lm, u=u, v=v, col=col.astype(np.float32)))
-[12/12/2026 11:31 AM] MCcaliStr: # --- stamens (6) + pistil (1)
 stamens = []
 for k in range(6):
     stamens.append(dict(phi=k * math.pi / 3 + 0.3,
@@ -239,7 +238,7 @@ def render(t, buf):
                 ez = h[-1] + sd["blob"][:, 2] * 2
                 x, y, _ = project(ex, ey, ez, ox, oy, yaw)
                 add(x, y, (255, 150, 30), 0.9 * vis)
-[12/12/2026 11:31 AM] MCcaliStr: Lpis = 0.75 * 235 * Lp
+            Lpis = 0.75 * 235 * Lp
             us, r, h = midrib(Lpis, 0.05, lerp(0.0, 0.5, g))
             u = pistil["u"]
             rr, hh = np.interp(u, us, r), np.interp(u, us, h)
@@ -292,7 +291,7 @@ def make_bg():
     img = top + (bot - top) * y
     vignette = 1.0 - 0.35 * (x ** 2)
     img = img * vignette
-    gy = np.exp(-((y - 0.93) / 0.05)  2) * np.exp(-(x / 0.55)  2)   # ground glow
+    gy = np.exp(-((y - 0.93) / 0.05) ** 2) * np.exp(-(x / 0.55) ** 2)   # ground glow
     img = img + gy * np.array((30, 40, 25))
     img = np.broadcast_to(img, (W, H, 3)).copy()
     for _ in range(90):                                                  # stars
@@ -342,5 +341,5 @@ def main():
         pygame.display.flip()
 
 
-if name == "main":
+if __name__ == "__main__":
     main()
